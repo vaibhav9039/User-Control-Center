@@ -1,0 +1,49 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:authdb
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: false
+    open-in-view: false
+
+# Dev-only admin credentials (NEVER use these in production)
+app:
+  admin:
+    email: admin@yourcompany.com
+    password: SuperSecretPassword123!
+
+bootstrap:
+  service-clients:
+    enabled: true
+    sync-secrets-on-startup: true
+    created-by: system-bootstrap
+    clients:
+      - client-id: expense-service
+        client-secret: expense-service-dev-secret
+        name: Expense Service
+        description: Local development M2M client for Expense Service
+        tenant-id: '*'
+        roles:
+          - EXPENSE_SERVICE_ROLE
+
+logging:
+  level:
+    root: INFO
+    com.assassin.authservice: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE

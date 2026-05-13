@@ -1,0 +1,75 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.bak
+*~
+
+# Logs
+*.log
+logs/
+spring.log
+
+# Runtime
+*.pid
+*.seed
+*.pid.lock
+
+# Environment
+.env
+.env.local
+.env.*.local
+application-local.properties
+application-local.yml
+
+# Security
+# Test keys are tracked in git for team use (not production secrets)
+*.pem
+*.key
+*.crt
+!src/test/resources/user-service-private-key.pem
+# Production private key: use environment variables (JWT_PRIVATE_KEY_PATH)
+secrets/
+
+# Database
+*.db
+*.sqlite
+*.h2.db
+
+# Docker
+.dockerignore
+
+# Maven (if used)
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Test
+test-output/
+coverage/
+.nyc_output/
+
+# Package managers
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+**/bin/

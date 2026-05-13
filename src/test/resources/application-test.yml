@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:authtestdb;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  h2:
+    console:
+      enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+app:
+  admin:
+    password: test-admin-password
+
+# JWT Configuration (tests use in-memory key generation)
+jwt:
+  private-key-path: classpath:user-service-private-key.pem
+  issuer: user-service
+  expirationMs: 3600000
+  refresh-expiration: 604800000
+
+logging:
+  level:
+    com.assassin.authservice: WARN

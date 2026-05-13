@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: users-management-system
+  profiles:
+    active: dev
+
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+logging:
+  level:
+    root: INFO
+    com.assassin.authservice: DEBUG
+
+# JWT Configuration
+jwt:
+  private-key-path: classpath:user-service-private-key.pem
+  issuer: user-service
+  expirationMs: 3600000
+  refresh-expiration: 604800000
+
+# OpenAPI/Swagger Configuration
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
